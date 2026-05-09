@@ -1,22 +1,17 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ProxyController } from './proxy/proxy.controller';
+import { ProxyService } from './proxy/proxy.service';
 
-describe('AppController', () => {
-  let appController: AppController;
+describe('ProxyController', () => {
+  let proxyController: ProxyController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
+      controllers: [ProxyController],
+      providers: [ProxyService],
     }).compile();
 
-    appController = app.get<AppController>(AppController);
+    proxyController = app.get<ProxyController>(ProxyController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
-  });
 });
